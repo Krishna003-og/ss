@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sholyy Majhi Karbharinbai</title>
+    <style>
+        /* Responsive Reset */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #fff5f7;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px; /* Space around the card on mobile */
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.12);
+            width: 100%;
+            max-width: 450px; /* Limits width on desktop */
+            border: 2px solid #ffdae9;
+            position: relative;
+        }
+
+        h1 { 
+            color: #d63384; 
+            font-size: 1.5rem; /* Scales better than px */
+            margin-bottom: 15px;
+        }
+        
+        .message-box {
+            color: #444;
+            line-height: 1.6;
+            font-size: 1rem;
+            margin: 15px 0;
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: left;
+            word-wrap: break-word;
+        }
+
+        .highlight { color: #d63384; font-weight: bold; }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 16px; /* Larger tap target for fingers */
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            font-weight: bold;
+            width: 100%; /* Full width buttons on mobile */
+        }
+
+        .sholyy-btn { background: #ffd1dc; color: #a33b5c; }
+        .umaaa-btn { background: #d63384; color: white; }
+
+        button:active { transform: scale(0.95); } /* Visual feedback for touch */
+
+        /* Forgiveness Slider */
+        .slider-container { margin-top: 25px; }
+        
+        p { margin: 10px 0; font-size: 0.95rem; color: #666; }
+
+        input[type=range] { 
+            width: 100%; 
+            height: 10px;
+            cursor: pointer; 
+            accent-color: #d63384; 
+            margin: 15px 0;
+        }
+
+        #status {
+            font-weight: bold;
+            color: #d63384;
+            min-height: 1.5em; /* Prevents layout jump when text changes */
+        }
+
+        /* Emoji Animation */
+        .emoji {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUp 2.5s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Media Query for very small screens */
+        @media (max-width: 350px) {
+            h1 { font-size: 1.2rem; }
+            .message-box { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Sholyy, Majhi <span class="highlight">Karbharinbai</span>! ❤️</h1>
+        
+        <div class="message-box">
+            Karbharinbai, kharch khup <b>sholyy</b>. Mala mahit aahe majhi chuk zali ani majhyakdun tula tras zala, pan please ragavu nako na. <br><br>
+            Tu majhi <b>बायको</b> aahes, majhya prann aahes, ani tula as dukhant baghun mala techa khup wait vattay. <br><br>
+            Tu majhi ujuu aahes, majhi <b>कारभारीण बाई</b> aahes, ani tula hasvanyasathi me kahi pan karel. Please ekda god hasun dakhv. Love you so much! 🥺❤️
+        </div>
+
+        <div class="btn-group">
+            <button class="sholyy-btn" onclick="alert('Me kharch khup sholyy aahe! Maf kar na please? 🥺❤️')">Sholyy 🥺</button>
+            <button class="umaaa-btn" onclick="spawnKisses()">Umaaa 😘</button>
+        </div>
+
+        <div class="slider-container">
+            <p>Kiti % Maaf Kelas?</p>
+            <input type="range" min="0" max="100" value="0" id="forgiveSlider" oninput="checkForgiveness(this.value)">
+            <p id="status">Shang naaa...🤧 </p>
+        </div>
+    </div>
+
+    <script>
+        function spawnKisses() {
+            const count = 15; // Slightly fewer for mobile performance
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.innerText = '💋';
+                    emoji.className = 'emoji';
+                    // Random horizontal position within viewport width
+                    emoji.style.left = (Math.random() * 80 + 10) + 'vw';
+                    emoji.style.bottom = '-10vh';
+                    document.body.appendChild(emoji);
+                    setTimeout(() => emoji.remove(), 2500);
+                }, i * 200);
+            }
+        }
+
+        function checkForgiveness(val) {
+            const status = document.getElementById('status');
+            if (val < 30) status.innerText = "Gppp murkha... 😠";
+            else if (val < 70) status.innerText = "Kaa sangu mi?... 🤔";
+            else if (val < 100) status.innerText = "Thike ... ☺️";
+            else {
+                status.innerHTML = "<strong>Yay! Maaf Kelaa! Umaaaaaa Lum uuu! ❤️</strong>";
+                spawnKisses();
+            }
+        }
+    </script>
+</body>
+</html>
